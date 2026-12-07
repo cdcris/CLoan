@@ -9,6 +9,7 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -55,7 +56,9 @@ class PortfolioNavigationTest {
         val heading = compose.activity.getString(R.string.portfolio_overview)
         val page = compose.onNode(hasScrollAction() and hasAnyDescendant(hasText(heading)))
         val viewport = page.fetchSemanticsNode().boundsInRoot
-        val tab = text(R.string.nav_overview).fetchSemanticsNode().boundsInRoot
+        val overview = compose.activity.getString(R.string.nav_overview)
+        compose.onNodeWithText(overview).assertDoesNotExist()
+        val tab = compose.onNodeWithContentDescription(overview).fetchSemanticsNode().boundsInRoot
         assertTrue("The overview should extend behind the navigation", viewport.bottom >= tab.bottom)
 
         val scroll = page.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]

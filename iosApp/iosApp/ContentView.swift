@@ -20,34 +20,28 @@ struct ContentView: View {
         }
         .environment(\.ledgerDockHeight, dockHeight)
         .overlay(alignment: .bottom) {
-            ViewThatFits(in: .horizontal) {
-                dock(showLabel: true)
-                dock(showLabel: false)
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { dockHeight = $0 }
+            dock
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { dockHeight = $0 }
         }
         .tint(.ledgerAccent)
         .buttonBorderShape(.roundedRectangle(radius: 12))
     }
 
-    private func dock(showLabel: Bool) -> some View {
-        HStack(spacing: 2) {
+    private var dock: some View {
+        HStack(spacing: 8) {
             ForEach(LedgerTab.allCases, id: \.self) { tab in
                 let selected = tab == selection
                 Button {
                     selection = tab
                 } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: tab.icon).font(.body.weight(.medium))
-                        if selected && showLabel { Text(tab.title).font(.caption.weight(.semibold)) }
-                    }
-                    .padding(.horizontal, 8)
-                    .frame(minWidth: 46, minHeight: 46)
-                    .foregroundStyle(.white)
-                    .background(Color.ledgerInk.opacity(selected ? 1 : 0.76), in: RoundedRectangle(cornerRadius: 15))
-                    .contentShape(Rectangle())
+                    Image(systemName: tab.icon)
+                        .font(.body.weight(.medium))
+                        .frame(width: 48, height: 48)
+                        .foregroundStyle(.white)
+                        .background(Color.ledgerInk.opacity(selected ? 1 : 0.76), in: RoundedRectangle(cornerRadius: 15))
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text(tab.title))

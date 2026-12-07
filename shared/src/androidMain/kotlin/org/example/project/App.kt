@@ -3,23 +3,20 @@ package org.example.project
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -137,26 +133,22 @@ fun App(database: Database) {
 
 @Composable
 private fun LedgerDock(selectedIndex: Int, onSelect: (Int) -> Unit) {
-    BoxWithConstraints(
+    Box(
         Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
-        val showLabel = maxWidth >= 340.dp && LocalDensity.current.fontScale <= 1.3f
-        Row(Modifier.selectableGroup().padding(5.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(Modifier.selectableGroup().padding(5.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             menuItems.forEachIndexed { index, item ->
                 val selected = index == selectedIndex
                 val title = stringResource(item.title)
                 val background by animateColorAsState(if (selected) LedgerInk else LedgerInk.copy(alpha = 0.76f))
-                Row(
-                    Modifier.widthIn(min = 48.dp).heightIn(min = 48.dp).clip(MaterialTheme.shapes.medium)
-                        .background(background).selectable(selected, role = Role.Tab, onClick = { onSelect(index) })
-                        .padding(horizontal = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically,
+                Box(
+                    Modifier.size(48.dp).clip(MaterialTheme.shapes.medium)
+                        .background(background).selectable(selected, role = Role.Tab, onClick = { onSelect(index) }),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Icon(painterResource(item.icon), if (selected && showLabel) null else title,
+                    Icon(painterResource(item.icon), title,
                         Modifier.size(21.dp), tint = Color.White)
-                    if (selected && showLabel) Text(title, color = Color.White, style = MaterialTheme.typography.labelMedium)
                 }
             }
         }
